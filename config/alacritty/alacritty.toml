@@ -1,6 +1,6 @@
 [font]
 normal= {family= "JetBrains Mono", style = "Regular"}
-size= 15
+size= 16
 
 [scrolling]
 history = 10000
@@ -11,8 +11,8 @@ columns = 109
 lines = 29
 
 [window.padding]
-x = 0
-y = 0
+x = 9
+y = 10
 
 [colors]
 draw_bold_text_with_bright_colors = true
@@ -43,4 +43,4 @@ white   = '#ffffff'
 
 
 [window]
-opacity = 0.95
+opacity = 0.80

@@ -166,4 +166,17 @@ require('nvim-treesitter').setup {
   install_dir = vim.fn.stdpath('data') .. '/site'
 }
 
-require('nvim-treesitter').install { 'rust', 'javascript', 'zig', 'lua', 'go', 'cpp' }
+require('nvim-treesitter').install { 'rust', 'javascript', 'zig', 'lua', 'go', 'cpp', 'twig' }
+
+vim.filetype.add({
+  extension = {
+    twig = 'twig',
+  },
+})
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'twig',
+  callback = function()
+    vim.treesitter.start()
+  end,
+})
