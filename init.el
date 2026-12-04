@@ -18,7 +18,7 @@
 
 (set-face-attribute 'default nil
   :family "JetBrains Mono"
-  :weight 'medium   ;; or 'semibold
+  :weight 'semibold   ;; or 'semibold
   :height 150)
 
 ;; Transparency
@@ -330,6 +330,7 @@
   :commands (lsp lsp-deferred)
   :init
   (setq lsp-keymap-prefix "C-c l")
+  ;(setq lsp-enable-on-type-formatting nil)
   :config
   (lsp-enable-which-key-integration t))
 
@@ -348,12 +349,17 @@
 
 ;; C/C++ Configuration
 (use-package cc-mode
-  :ensure t
+  :ensure nil
   :hook ((c-mode . lsp-deferred)
          (c++-mode . lsp-deferred))
   :config
-  (setq c-default-style "linux"
-        c-basic-offset 4))
+  (setq c-default-style "linux")
+  (add-hook 'c-mode-common-hook
+            (lambda ()
+              (setq-local lsp-enable-on-type-formatting nil)
+              (setq c-basic-offset 4
+                    tab-width 4
+                    indent-tabs-mode nil))))
 
 ;; Rust Configuration
 (use-package rust-mode
@@ -369,6 +375,11 @@
   :hook (rust-mode . cargo-minor-mode))
 
 ;; Golang Configuration
+(setenv "GOROOT" "/usr/local/go")
+(setenv "GOPATH" (expand-file-name "~/.local/gopath"))
+
+(add-to-list 'exec-path "/usr/local/go/bin")
+
 (use-package go-mode
   :ensure t
   :hook (go-mode . (lambda ()
@@ -404,7 +415,6 @@
   (setq julia-repl-executable-records
         '((default "julia"))))
 
-
 ;; Web Mode
 (use-package web-mode
   :ensure t
@@ -434,8 +444,6 @@
 (defun my/disable-lsp-for-twig ()
   (when (string-match-p "\\.twig\\'" (buffer-file-name))
     (lsp-mode -1)))
-
-
 
 (use-package ligature
   :load-path "path-to-ligature-repo"
